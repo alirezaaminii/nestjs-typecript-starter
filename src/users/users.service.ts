@@ -4,6 +4,7 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import { CreateUsersDto } from './dto/create-users.dto';
 import { UserEntity } from './entities/user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { In, Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 
@@ -12,6 +13,7 @@ export class UsersService {
   constructor(
     @InjectRepository(UserEntity)
     private usersRepository: Repository<UserEntity>,
+    private eventEmitter: EventEmitter2,
   ) {}
 
   async create(createUserDto: CreateUserDto): Promise<UserEntity> {
@@ -32,6 +34,8 @@ export class UsersService {
       password: hashedPassword,
     });
     console.log('[7 USERS SERVICE] after DB save:', user.id);
+
+    this.eventEmitter.emit('user.created', user);
 
     return this.usersRepository.save(user);
   }

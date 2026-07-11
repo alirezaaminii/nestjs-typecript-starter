@@ -27,6 +27,8 @@ import { CronTask } from './common/tasks/cron.task';
 import { ScheduleModule } from '@nestjs/schedule';
 import { DynamicScheduleService } from './common/tasks/dynamicSchedule.service';
 import { TasksModule } from './tasks/tasks.module';
+import { EventEmitterModule } from '@nestjs/event-emitter';
+import { FilesModule } from './files/files.module';
 
 @Module({
   imports: [
@@ -37,6 +39,7 @@ import { TasksModule } from './tasks/tasks.module';
       ttl: 5,
     }),
     ScheduleModule.forRoot(),
+    EventEmitterModule.forRoot(),
     // ConfigModule.forRoot({
     //   load: [configuration],
     //   isGlobal: true,
@@ -55,6 +58,7 @@ import { TasksModule } from './tasks/tasks.module';
       useClass: TypeOrmConfigService,
     }),
     TasksModule,
+    FilesModule,
   ],
   controllers: [AppController],
   providers: [
